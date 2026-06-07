@@ -1,0 +1,142 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd6e0);
+  color:white;
+  overflow:hidden;
+}
+
+.game-section{
+  min-height:100vh;
+  position:relative;
+  padding:25px;
+}
+
+.top-card{
+  max-width:720px;
+  margin:0 auto;
+  text-align:center;
+  padding:30px 25px;
+  border-radius:30px;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 35px rgba(0,0,0,.18);
+  position:relative;
+  z-index:5;
+}
+
+.tag{
+  display:inline-block;
+  padding:10px 22px;
+  border-radius:30px;
+  background:rgba(255,255,255,.28);
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+h1{
+  font-size:2.7rem;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+#score{
+  margin:18px 0;
+  font-weight:800;
+}
+
+button{
+  border:none;
+  padding:14px 34px;
+  border-radius:40px;
+  background:white;
+  color:#ff4f81;
+  font-weight:800;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+#messageBox{
+  margin-top:20px;
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.25);
+  min-height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1.6;
+}
+
+#gameArea{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:1;
+}
+
+.heart{
+  position:absolute;
+  font-size:3rem;
+  cursor:pointer;
+  animation:pop .4s ease, float 2.5s ease-in-out infinite;
+  user-select:none;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(0);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+.spark{
+  position:fixed;
+  font-size:22px;
+  animation:rise 1.2s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes rise{
+  to{
+    transform:translateY(-80px);
+    opacity:0;
+  }
+}
+
+@media(max-width:768px){
+  h1{
+    font-size:2rem;
+  }
+
+  .top-card{
+    padding:25px 18px;
+  }
+
+  .heart{
+    font-size:2.5rem;
+  }
+}
